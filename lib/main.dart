@@ -11,19 +11,13 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: const FirebaseOptions(
-      apiKey: "AIzaSyD8UXJ3eotLkOHWVnK1Bt0wLm3eYk9M3Tg",
-
-      authDomain: "snapshopecommerceapp.firebaseapp.com",
-
-      projectId: "snapshopecommerceapp",
-
-      storageBucket: "snapshopecommerceapp.firebasestorage.app",
-
-      messagingSenderId: "259127193977",
-
-      appId: "1:259127193977:web:39d34508c154c65d5f7fa8",
-
-      measurementId: "G-714VNF5JHB",
+      apiKey: "AIzaSyAW2szTvG-TtcS1OeYf4hexZR-QPeX0WjI",
+      authDomain: "mumtozashop-98fe7.firebaseapp.com",
+      projectId: "mumtozashop-98fe7",
+      storageBucket: "mumtozashop-98fe7.firebasestorage.app",
+      messagingSenderId: "659157662092",
+      appId: "1:659157662092:web:fac94aeec14396beaa3ea9",
+      measurementId: "G-T1HT1DX5FQ",
     ),
   );
 

@@ -9,6 +9,8 @@ import 'package:image/image.dart' as img;
 import 'package:provider/provider.dart';
 
 import '../../models/promo_banner_model.dart';
+import '../widgets/category_text_form_field.dart';
+import '../widgets/text_form_field.dart';
 
 class UpdatePromoBannerPage extends StatefulWidget {
   const UpdatePromoBannerPage({super.key});
@@ -107,68 +109,6 @@ class _UpdatePromoBannerPageState extends State<UpdatePromoBannerPage> {
     });
   }
 
-  Widget buildTextFormField({
-    required TextEditingController controller,
-    required String label,
-    required String validatorMsg,
-    bool readOnly = false,
-    int maxLines = 1,
-  }) {
-    return TextFormField(
-      controller: controller,
-      readOnly: readOnly,
-      maxLines: maxLines,
-      validator: (v) => v!.isEmpty ? validatorMsg : null,
-      decoration: InputDecoration(
-        labelText: label,
-        filled: true,
-        fillColor: Colors.green.shade50,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-    );
-  }
-
-  Widget buildCategoryTextFormField(BuildContext context) {
-    return TextFormField(
-      controller: categoryController,
-      readOnly: true,
-      validator: (v) => v!.isEmpty ? "Please select a category." : null,
-      onTap: () {
-        showDialog(
-          context: context,
-          builder: (_) => AlertDialog(
-            title: const Text("Select Category"),
-            content: Consumer<AdminWenPanelProvider>(
-              builder: (context, provider, _) {
-                return SingleChildScrollView(
-                  child: Column(
-                    children: provider.categoriesList
-                        .map(
-                          (cat) => ListTile(
-                            title: Text(cat["name"]),
-                            onTap: () {
-                              categoryController.text = cat["name"];
-                              Navigator.pop(context);
-                            },
-                          ),
-                        )
-                        .toList(),
-                  ),
-                );
-              },
-            ),
-          ),
-        );
-      },
-      decoration: InputDecoration(
-        labelText: "Category",
-        filled: true,
-        fillColor: Colors.green.shade50,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -201,7 +141,7 @@ class _UpdatePromoBannerPageState extends State<UpdatePromoBannerPage> {
 
                   SizedBox(height: 16),
 
-                  buildCategoryTextFormField(context),
+                  buildCategoryTextFormField(context, categoryController),
 
                   SizedBox(height: 16),
 

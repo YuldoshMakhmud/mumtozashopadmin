@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
 
@@ -9,8 +8,12 @@ class DashboardPage extends StatefulWidget {
 }
 
 class _DashboardPageState extends State<DashboardPage> {
-
-  Widget buildTile({required IconData icon, required String label, required String value, required Color color,}) {
+  Widget buildTile({
+    required IconData icon,
+    required String label,
+    required String value,
+    required Color color,
+  }) {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 8),
       padding: const EdgeInsets.all(16),
@@ -51,7 +54,12 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
-  Widget buildDashboardButton({required IconData icon, required String label, required VoidCallback onTap, required Color color,}) {
+  Widget buildDashboardButton({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+    required Color color,
+  }) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -93,7 +101,7 @@ class _DashboardPageState extends State<DashboardPage> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: Colors.green,
+        backgroundColor: Color(0xFFDD5D79),
         foregroundColor: Colors.white,
         elevation: 4,
         shadowColor: Colors.deepPurple.shade200,
@@ -104,11 +112,8 @@ class _DashboardPageState extends State<DashboardPage> {
             Icon(Icons.dashboard, size: 28, color: Colors.white),
             const SizedBox(width: 12),
             const Text(
-              "Admin Management Panel",
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 20,
-              ),
+              "Mumtoza's Admin Management Panel",
+              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 20),
             ),
           ],
         ),
@@ -118,13 +123,11 @@ class _DashboardPageState extends State<DashboardPage> {
         child: Center(
           child: Column(
             children: [
-
               Wrap(
                 spacing: 16,
                 runSpacing: 16,
                 alignment: WrapAlignment.center,
                 children: [
-
                   buildDashboardButton(
                     icon: Icons.shopping_cart,
                     label: "Orders",
@@ -142,14 +145,22 @@ class _DashboardPageState extends State<DashboardPage> {
                   buildDashboardButton(
                     icon: Icons.local_offer,
                     label: "Promos",
-                    onTap: () => Navigator.pushNamed(context, "/promos_banners", arguments: {"promo": true}),
+                    onTap: () => Navigator.pushNamed(
+                      context,
+                      "/promos_banners",
+                      arguments: {"promo": true},
+                    ),
                     color: Colors.orange,
                   ),
 
                   buildDashboardButton(
                     icon: Icons.photo_library,
                     label: "Banners",
-                    onTap: () => Navigator.pushNamed(context, "/promos_banners", arguments: {"promo": false}),
+                    onTap: () => Navigator.pushNamed(
+                      context,
+                      "/promos_banners",
+                      arguments: {"promo": false},
+                    ),
                     color: Colors.pinkAccent,
                   ),
 
@@ -166,7 +177,6 @@ class _DashboardPageState extends State<DashboardPage> {
                     onTap: () => Navigator.pushNamed(context, "/coupons"),
                     color: Colors.green,
                   ),
-
                 ],
               ),
 
@@ -183,13 +193,12 @@ class _DashboardPageState extends State<DashboardPage> {
                       color: Colors.deepPurple.shade100,
                       blurRadius: 8,
                       offset: Offset(0, 4),
-                    )
+                    ),
                   ],
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-
                     buildTile(
                       icon: Icons.category,
                       label: "Total Categories",
@@ -238,11 +247,9 @@ class _DashboardPageState extends State<DashboardPage> {
                       value: "0",
                       color: Colors.redAccent,
                     ),
-
                   ],
                 ),
               ),
-
             ],
           ),
         ),

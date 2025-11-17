@@ -38,7 +38,7 @@ class MyApp extends StatelessWidget {
         title: 'Admin Mumtoza shop',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          colorScheme: ColorScheme.fromSeed(seedColor: Color(0xFFDD5D79)),
         ),
         routes: {
           "/": (context) => DashboardPage(),

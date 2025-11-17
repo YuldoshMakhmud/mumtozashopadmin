@@ -1,6 +1,9 @@
 import 'package:mumtozashopadmin/providers/admin_web_panel_provider.dart';
 import 'package:mumtozashopadmin/views/categories/categories_page.dart';
+import 'package:mumtozashopadmin/views/coupons/coupons_page.dart';
 import 'package:mumtozashopadmin/views/dashboard_page.dart';
+import 'package:mumtozashopadmin/views/products/products_page.dart';
+import 'package:mumtozashopadmin/views/products/update_products_page.dart';
 import 'package:mumtozashopadmin/views/promoBanner/update_promo_banner_page.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -42,6 +45,9 @@ class MyApp extends StatelessWidget {
           "/promos_banners": (context) => PromosBannersPage(),
           "/update_promo_banner": (context) => const UpdatePromoBannerPage(),
           "/category": (context) => const CategoriesPage(),
+          "/products": (context) => const ProductsPage(),
+          "/update_product": (context) => const UpdateProductsPage(),
+          "/coupons": (context) => const CouponsPage(),
         },
       ),
     );

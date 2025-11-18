@@ -1,4 +1,6 @@
+import 'package:mumtozashopadmin/providers/admin_web_panel_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -98,10 +100,12 @@ class _DashboardPageState extends State<DashboardPage> {
 
   @override
   Widget build(BuildContext context) {
+    final adminProvider = Provider.of<AdminWebPanelProvider>(context);
+
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: Color(0xFFDD5D79),
+        backgroundColor: Colors.green,
         foregroundColor: Colors.white,
         elevation: 4,
         shadowColor: Colors.deepPurple.shade200,
@@ -112,7 +116,7 @@ class _DashboardPageState extends State<DashboardPage> {
             Icon(Icons.dashboard, size: 28, color: Colors.white),
             const SizedBox(width: 12),
             const Text(
-              "Mumtoza's Admin Management Panel",
+              "Admin Management Panel",
               style: TextStyle(fontWeight: FontWeight.w600, fontSize: 20),
             ),
           ],
@@ -202,49 +206,49 @@ class _DashboardPageState extends State<DashboardPage> {
                     buildTile(
                       icon: Icons.category,
                       label: "Total Categories",
-                      value: "0",
+                      value: adminProvider.categoriesList.length.toString(),
                       color: Colors.blueAccent,
                     ),
 
                     buildTile(
                       icon: Icons.shopping_bag,
                       label: "Total Products",
-                      value: "0",
+                      value: adminProvider.productsList.length.toString(),
                       color: Colors.deepPurple,
                     ),
 
                     buildTile(
                       icon: Icons.receipt_long,
                       label: "Total Orders",
-                      value: "0",
+                      value: adminProvider.totalOrdersNum.toString(),
                       color: Colors.teal,
                     ),
 
                     buildTile(
                       icon: Icons.hourglass_bottom,
                       label: "Order Not Shipped Yet",
-                      value: "0",
+                      value: adminProvider.orderPendingProcessNum.toString(),
                       color: Colors.orange,
                     ),
 
                     buildTile(
                       icon: Icons.local_shipping,
                       label: "Orders Shipped",
-                      value: "0",
+                      value: adminProvider.ordersOnTheWayNum.toString(),
                       color: Colors.indigo,
                     ),
 
                     buildTile(
                       icon: Icons.check_circle,
                       label: "Orders Delivered",
-                      value: "0",
+                      value: adminProvider.ordersDeliveredNum.toString(),
                       color: Colors.green,
                     ),
 
                     buildTile(
                       icon: Icons.cancel,
                       label: "Orders Cancelled",
-                      value: "0",
+                      value: adminProvider.ordersCancelledNum.toString(),
                       color: Colors.redAccent,
                     ),
                   ],

@@ -2,6 +2,8 @@ import 'package:mumtozashopadmin/providers/admin_web_panel_provider.dart';
 import 'package:mumtozashopadmin/views/categories/categories_page.dart';
 import 'package:mumtozashopadmin/views/coupons/coupons_page.dart';
 import 'package:mumtozashopadmin/views/dashboard_page.dart';
+import 'package:mumtozashopadmin/views/orders/order_details_page.dart';
+import 'package:mumtozashopadmin/views/orders/orders_page.dart';
 import 'package:mumtozashopadmin/views/products/products_page.dart';
 import 'package:mumtozashopadmin/views/products/update_products_page.dart';
 import 'package:mumtozashopadmin/views/promoBanner/update_promo_banner_page.dart';
@@ -33,12 +35,12 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (context) => AdminWenPanelProvider(),
+      create: (context) => AdminWebPanelProvider(),
       child: MaterialApp(
-        title: 'Admin Mumtoza shop',
+        title: 'Admin WEB Panel',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Color(0xFFDD5D79)),
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         ),
         routes: {
           "/": (context) => DashboardPage(),
@@ -48,6 +50,8 @@ class MyApp extends StatelessWidget {
           "/products": (context) => const ProductsPage(),
           "/update_product": (context) => const UpdateProductsPage(),
           "/coupons": (context) => const CouponsPage(),
+          "/orders": (context) => const OrdersPage(),
+          "/order_details": (context) => const OrderDetailsPage(),
         },
       ),
     );

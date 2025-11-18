@@ -74,7 +74,7 @@ class _UpdateProductsPageState extends State<UpdateProductsPage> {
 
       if (originalImage != null) {
         final compressed = img.encodeJpg(originalImage, quality: 70);
-        final base64Image = base64Encode(Uint8List.fromList(compressed));
+        final base64Image = base64Encode(compressed);
 
         setState(() {
           imageController.text = base64Image;
@@ -106,15 +106,25 @@ class _UpdateProductsPageState extends State<UpdateProductsPage> {
     } catch (_) {
       selectedImageBytes = null;
     }
+
+    setState(() {});
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final args = ModalRoute.of(context)?.settings.arguments;
+      if (args != null && args is ProductModel) {
+        displayDataOnTextFormField(args);
+      }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final args = ModalRoute.of(context)!.settings.arguments;
-    if (args != null && args is ProductModel) {
-      displayDataOnTextFormField(args);
-    }
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.green,

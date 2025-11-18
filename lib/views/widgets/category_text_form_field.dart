@@ -13,7 +13,7 @@ Widget buildCategoryTextFormField(BuildContext context, TextEditingController ca
         context: context,
         builder: (_) => AlertDialog(
           title: const Text("Select Category"),
-          content: Consumer<AdminWenPanelProvider>(
+          content: Consumer<AdminWebPanelProvider>(
             builder: (context, provider, _) {
               return SingleChildScrollView(
                 child: Column(

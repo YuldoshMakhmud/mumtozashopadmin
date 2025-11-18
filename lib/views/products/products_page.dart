@@ -38,7 +38,7 @@ class _ProductsPageState extends State<ProductsPage> {
           Navigator.pushNamed(context, "/update_product");
         },
       ),
-      body: Consumer<AdminWenPanelProvider>(
+      body: Consumer<AdminWebPanelProvider>(
         builder: (context, value, child) {
           List<ProductModel> allProducts = ProductModel.fromJsonList(
             value.productsList,

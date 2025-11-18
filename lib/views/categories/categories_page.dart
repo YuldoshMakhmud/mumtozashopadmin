@@ -29,7 +29,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
         titleSpacing: 20,
         title: Text("Categories"),
       ),
-      body: Consumer<AdminWenPanelProvider>(
+      body: Consumer<AdminWebPanelProvider>(
         builder: (context, value, child) {
           List<CategoryModel> categoriesList = CategoryModel.fromJsonList(
             value.categoriesList,

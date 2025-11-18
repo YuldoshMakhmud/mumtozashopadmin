@@ -105,10 +105,10 @@ class _DashboardPageState extends State<DashboardPage> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: Colors.green,
-        foregroundColor: Colors.white,
+        backgroundColor: Color(0xFFDD5D79),
+        foregroundColor: Color(0xFFFFF0F5),
         elevation: 4,
-        shadowColor: Colors.deepPurple.shade200,
+        shadowColor: Color(0xFFFFF0F5),
         titleSpacing: 20,
         title: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -116,7 +116,7 @@ class _DashboardPageState extends State<DashboardPage> {
             Icon(Icons.dashboard, size: 28, color: Colors.white),
             const SizedBox(width: 12),
             const Text(
-              "Admin Management Panel",
+              "Mumtoza's Admin Management Panel",
               style: TextStyle(fontWeight: FontWeight.w600, fontSize: 20),
             ),
           ],

@@ -57,6 +57,12 @@ service cloud.firestore {
       }
     }
 
+    // Yuz terisi tahlili natijasi (Play'dagi ilova versiyasi yozadi): hujjat ID = uid
+    match /skin_results/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, update, delete: if isOwner(uid);
+    }
+
     // Buyurtmalar
     match /orders/{orderId} {
       // Egasi o'z buyurtmalarini, admin hammasini ko'radi

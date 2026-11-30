@@ -50,10 +50,24 @@ class _OrdersPageState extends State<OrdersPage> {
         bgColor: Colors.green.shade700,
         textColor: Colors.white,
       );
-    } else {
+    } else if (status == "CANCELLED") {
       return statusBadge(
         text: "CANCELLED",
         bgColor: Colors.red,
+        textColor: Colors.white,
+      );
+    } else if (status == "WAITING_FOR_PAYMENT") {
+      // Mobil ilova yangi buyurtmani shu holat bilan yaratadi
+      return statusBadge(
+        text: "WAITING PAYMENT",
+        bgColor: Colors.orange,
+        textColor: Colors.white,
+      );
+    } else {
+      // Noma'lum holatni "bekor qilingan" deb ko'rsatmaslik uchun
+      return statusBadge(
+        text: status.isEmpty ? "UNKNOWN" : status.replaceAll("_", " "),
+        bgColor: Colors.grey,
         textColor: Colors.white,
       );
     }
@@ -127,6 +141,10 @@ class _OrdersPageState extends State<OrdersPage> {
                         value: _selectedStatus,
                         items: const [
                           DropdownMenuItem(value: "All", child: Text("All")),
+                          DropdownMenuItem(
+                            value: "WAITING_FOR_PAYMENT",
+                            child: Text("WAITING PAYMENT"),
+                          ),
                           DropdownMenuItem(value: "PAID", child: Text("PAID")),
                           DropdownMenuItem(
                             value: "ON_THE_WAY",

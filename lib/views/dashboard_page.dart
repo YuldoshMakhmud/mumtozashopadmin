@@ -1,4 +1,5 @@
 import 'package:mumtozashopadmin/providers/admin_web_panel_provider.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -121,6 +122,20 @@ class _DashboardPageState extends State<DashboardPage> {
             ),
           ],
         ),
+        actions: [
+          IconButton(
+            tooltip: "Sign out",
+            icon: const Icon(Icons.logout, color: Colors.white),
+            onPressed: () async {
+              adminProvider.stopListening();
+              await FirebaseAuth.instance.signOut();
+              if (context.mounted) {
+                Navigator.of(context).popUntil((route) => route.isFirst);
+              }
+            },
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

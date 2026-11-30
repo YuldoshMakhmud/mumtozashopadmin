@@ -1,4 +1,5 @@
 import 'package:mumtozashopadmin/providers/admin_web_panel_provider.dart';
+import 'package:mumtozashopadmin/views/auth/admin_gate.dart';
 import 'package:mumtozashopadmin/views/categories/categories_page.dart';
 import 'package:mumtozashopadmin/views/coupons/coupons_page.dart';
 import 'package:mumtozashopadmin/views/dashboard_page.dart';
@@ -43,15 +44,19 @@ class MyApp extends StatelessWidget {
           colorScheme: ColorScheme.fromSeed(seedColor: Color(0xFFFFF0F5)),
         ),
         routes: {
-          "/": (context) => DashboardPage(),
-          "/promos_banners": (context) => PromosBannersPage(),
-          "/update_promo_banner": (context) => const UpdatePromoBannerPage(),
-          "/category": (context) => const CategoriesPage(),
-          "/products": (context) => const ProductsPage(),
-          "/update_product": (context) => const UpdateProductsPage(),
-          "/coupons": (context) => const CouponsPage(),
-          "/orders": (context) => const OrdersPage(),
-          "/order_details": (context) => const OrderDetailsPage(),
+          "/": (context) => const AdminGate(child: DashboardPage()),
+          "/promos_banners": (context) =>
+              const AdminGate(child: PromosBannersPage()),
+          "/update_promo_banner": (context) =>
+              const AdminGate(child: UpdatePromoBannerPage()),
+          "/category": (context) => const AdminGate(child: CategoriesPage()),
+          "/products": (context) => const AdminGate(child: ProductsPage()),
+          "/update_product": (context) =>
+              const AdminGate(child: UpdateProductsPage()),
+          "/coupons": (context) => const AdminGate(child: CouponsPage()),
+          "/orders": (context) => const AdminGate(child: OrdersPage()),
+          "/order_details": (context) =>
+              const AdminGate(child: OrderDetailsPage()),
         },
       ),
     );

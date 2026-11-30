@@ -26,10 +26,35 @@ class AdminWebPanelProvider extends ChangeNotifier {
   int ordersOnTheWayNum = 0;
   int orderPendingProcessNum = 0;
 
-  AdminWebPanelProvider() {
+  bool _isListening = false;
+
+  /// Firestore oqimlarini boshlaydi. Faqat admin login qilgandan keyin
+  /// chaqiriladi (AdminGate), qayta chaqirilsa hech narsa qilmaydi.
+  void startListening() {
+    if (_isListening) return;
+    _isListening = true;
     getCategories();
     getProducts();
     getOrders();
+  }
+
+  /// Logout paytida oqimlarni to'xtatib, ma'lumotlarni tozalaydi.
+  void stopListening() {
+    _isListening = false;
+    categoryStreamSubscription?.cancel();
+    productsStreamSubscription?.cancel();
+    ordersStreamSubscription?.cancel();
+    categoriesList = [];
+    productsList = [];
+    ordersList = [];
+    totalCategoriesNum = 0;
+    totalProductsNum = 0;
+    totalOrdersNum = 0;
+    ordersDeliveredNum = 0;
+    ordersCancelledNum = 0;
+    ordersOnTheWayNum = 0;
+    orderPendingProcessNum = 0;
+    notifyListeners();
   }
 
   getOrders() {

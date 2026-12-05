@@ -8,6 +8,7 @@ import 'package:mumtozashopadmin/views/orders/orders_page.dart';
 import 'package:mumtozashopadmin/views/products/products_page.dart';
 import 'package:mumtozashopadmin/views/products/update_products_page.dart';
 import 'package:mumtozashopadmin/views/promoBanner/update_promo_banner_page.dart';
+import 'package:mumtozashopadmin/views/telegram/telegram_drafts_page.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -57,6 +58,8 @@ class MyApp extends StatelessWidget {
           "/orders": (context) => const AdminGate(child: OrdersPage()),
           "/order_details": (context) =>
               const AdminGate(child: OrderDetailsPage()),
+          "/telegram_drafts": (context) =>
+              const AdminGate(child: TelegramDraftsPage()),
         },
       ),
     );

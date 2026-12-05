@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:mumtozashopadmin/view_model/category_view_model.dart';
 import 'package:mumtozashopadmin/view_model/order_view_model.dart';
 import 'package:mumtozashopadmin/view_model/product_view_model.dart';
+import 'package:mumtozashopadmin/view_model/telegram_draft_view_model.dart';
 import 'package:flutter/cupertino.dart';
 
 class AdminWebPanelProvider extends ChangeNotifier {
@@ -17,6 +18,10 @@ class AdminWebPanelProvider extends ChangeNotifier {
   List<QueryDocumentSnapshot> ordersList = [];
   StreamSubscription<QuerySnapshot>? ordersStreamSubscription;
   OrderViewModel orderViewModel = OrderViewModel();
+
+  List<QueryDocumentSnapshot> telegramDraftsList = [];
+  StreamSubscription<QuerySnapshot>? telegramDraftsStreamSubscription;
+  TelegramDraftViewModel telegramDraftViewModel = TelegramDraftViewModel();
 
   int totalCategoriesNum = 0;
   int totalProductsNum = 0;
@@ -36,6 +41,7 @@ class AdminWebPanelProvider extends ChangeNotifier {
     getCategories();
     getProducts();
     getOrders();
+    getTelegramDrafts();
   }
 
   /// Logout paytida oqimlarni to'xtatib, ma'lumotlarni tozalaydi.
@@ -44,7 +50,9 @@ class AdminWebPanelProvider extends ChangeNotifier {
     categoryStreamSubscription?.cancel();
     productsStreamSubscription?.cancel();
     ordersStreamSubscription?.cancel();
+    telegramDraftsStreamSubscription?.cancel();
     categoriesList = [];
+    telegramDraftsList = [];
     productsList = [];
     ordersList = [];
     totalCategoriesNum = 0;
@@ -112,5 +120,15 @@ class AdminWebPanelProvider extends ChangeNotifier {
       totalCategoriesNum = snapshot.docs.length;
       notifyListeners();
     });
+  }
+
+  getTelegramDrafts() {
+    telegramDraftsStreamSubscription?.cancel();
+    telegramDraftsStreamSubscription = telegramDraftViewModel
+        .fetchPendingDrafts()
+        .listen((snapshot) {
+          telegramDraftsList = snapshot.docs;
+          notifyListeners();
+        });
   }
 }

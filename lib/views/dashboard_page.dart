@@ -196,6 +196,22 @@ class _DashboardPageState extends State<DashboardPage> {
                     onTap: () => Navigator.pushNamed(context, "/coupons"),
                     color: Colors.green,
                   ),
+
+                  Badge(
+                    isLabelVisible: adminProvider.telegramDraftsList.isNotEmpty,
+                    label: Text(
+                      adminProvider.telegramDraftsList.length.toString(),
+                    ),
+                    backgroundColor: Colors.redAccent,
+                    offset: const Offset(-6, 6),
+                    child: buildDashboardButton(
+                      icon: Icons.send,
+                      label: "Telegram",
+                      onTap: () =>
+                          Navigator.pushNamed(context, "/telegram_drafts"),
+                      color: Colors.lightBlue,
+                    ),
+                  ),
                 ],
               ),
 

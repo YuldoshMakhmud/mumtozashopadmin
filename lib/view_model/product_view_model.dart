@@ -2,8 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 class ProductViewModel {
 
-  addNewProduct({required Map<String, dynamic> dataMap}) async {
-    await FirebaseFirestore.instance.collection("products").add(dataMap);
+  Future<DocumentReference> addNewProduct({required Map<String, dynamic> dataMap}) {
+    return FirebaseFirestore.instance.collection("products").add(dataMap);
   }
 
   updateProduct({required String docId, required Map<String, dynamic> dataMap}) async {

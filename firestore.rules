@@ -41,6 +41,13 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Telegram bot olib kelgan qoralamalar: bot Admin SDK bilan yozadi
+    // (qoidalarni chetlab o'tadi), panelda faqat admin ko'radi va tasdiqlaydi
+    match /pending_products/{id} {
+      allow read, update, delete: if isAdmin();
+      allow create: if false;
+    }
+
     // Kuponlar: kirgan foydalanuvchi o'qiydi (kodni tekshirish), faqat admin o'zgartiradi
     match /coupons/{id} {
       allow read: if signedIn();

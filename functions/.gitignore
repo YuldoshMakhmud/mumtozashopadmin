@@ -1,0 +1,5 @@
+node_modules/
+.bot.env
+service-account*.json
+*.local
+*.log

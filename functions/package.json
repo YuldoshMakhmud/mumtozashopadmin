@@ -1,0 +1,22 @@
+{
+  "name": "mumtozashop-telegram-bot",
+  "private": true,
+  "description": "Telegram kanal postlarini admin panelga qoralama mahsulot qilib yuklaydigan bot",
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "local": "node scripts/local-polling.js",
+    "set-webhook": "node scripts/set-webhook.js",
+    "import-export": "node scripts/import-export.js",
+    "find-channel": "node scripts/find-channel.js",
+    "deploy": "firebase deploy --only functions"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.1.0",
+    "sharp": "^0.33.5"
+  }
+}

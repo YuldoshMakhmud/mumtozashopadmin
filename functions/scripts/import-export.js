@@ -13,7 +13,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { loadEnv, initFirestore } = require("./_env");
-const { parseCaption, looksLikeProduct } = require("../src/parser");
+const { parseCaption, looksLikeProduct, hasOrderLine } = require("../src/parser");
 const { compressToBase64 } = require("../src/image");
 const { COLLECTION } = require("../src/handler");
 const { createTelegramClient } = require("../src/telegram");
@@ -93,7 +93,8 @@ async function main() {
     const m = messages[i];
     if (m.type !== "message") continue;
     const caption = flattenText(m.text);
-    if (!caption.trim() || !looksLikeProduct(caption)) continue;
+    if (!caption.trim()) continue;
+    if (!looksLikeProduct(caption) && !(hasOrderLine(caption) && findImage(dir, messages, i))) continue;
     if (adminFromIds && !adminFromIds.has(m.from_id)) {
       counts.notAdmin++;
       continue;

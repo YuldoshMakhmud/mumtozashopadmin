@@ -1,6 +1,6 @@
 "use strict";
 
-const { parseCaption, looksLikeProduct } = require("./parser");
+const { parseCaption, looksLikeProduct, hasOrderLine } = require("./parser");
 
 // Kanal postlari `pending_products` kolleksiyasiga qoralama bo'lib tushadi.
 // Admin panelda kategoriya va sonini tanlab tasdiqlagandan keyingina
@@ -126,8 +126,10 @@ function createUpdateHandler(deps) {
 
     const caption = String(msg.caption ?? msg.text ?? "");
     const hasCaption = caption.trim().length > 0;
-    const isProduct = hasCaption && looksLikeProduct(caption);
     const media = pickMedia(msg);
+    // Narx yozilgan post — yoki narxsiz, lekin rasmi va "Zakaz: @..." qatori bor sotuv posti
+    // (narxni admin panelda yozadi)
+    const isProduct = hasCaption && (looksLikeProduct(caption) || (Boolean(media) && hasOrderLine(caption)));
     const ref = db.collection(COLLECTION).doc(docIdFor(msg));
 
     const before = await ref.get();

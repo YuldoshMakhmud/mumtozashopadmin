@@ -17,8 +17,12 @@ const LEADING_DECOR = new RegExp(`^(?:${EMOJI}|[•·▪▫◦●○■□►▶
 const TRAILING_DECOR = new RegExp(`(?:${EMOJI}|\\s)+$`, "u");
 const ONLY_DECOR = new RegExp(`^(?:${EMOJI}|[•·▪▫◦●○■□►▶✓✔︎*\\-–—_.=~]|\\s)*$`, "u");
 
-const PRICE_LINE = /^\s*(?:\p{Extended_Pictographic}|️|\s)*(?:yangi\s+)?narx(?:i|lari)?\b\s*[:\-–—=]?\s*(.*)$/iu;
-const OLD_PRICE_LINE = /^\s*(?:\p{Extended_Pictographic}|️|\s)*(?:eski\s+narx(?:i)?|avvalgi\s+narx(?:i)?|oldingi\s+narx(?:i)?)\b\s*[:\-–—=]?\s*(.*)$/iu;
+// "Narxi", "Narhi", "Narx", "Нархи", "Цена", "Price" — so'zdan keyin harf kelmasligi kerak
+const PRICE_WORD = "(?:yangi\\s+)?(?:narx|narh|нарх)(?:i|lari|и|лари)?|цена|price";
+const PRICE_LINE = new RegExp(`^\\s*(?:\\p{Extended_Pictographic}|\\uFE0F|\\s)*(?:${PRICE_WORD})(?!\\p{L})\\s*[:\\-–—=]?\\s*(.*)$`, "iu");
+const OLD_PRICE_LINE = new RegExp(`^\\s*(?:\\p{Extended_Pictographic}|\\uFE0F|\\s)*(?:eski|avvalgi|oldingi|старая)\\s+(?:narx|narh|нарх|цена)(?:i|и)?(?!\\p{L})\\s*[:\\-–—=]?\\s*(.*)$`, "iu");
+// Yorliqsiz narx: "💰 145 000 so'm", "145.000 sum", "145 000 сум"
+const CURRENCY_AMOUNT = /(\d[\d\s.,'’]*\d)\s*(?:so['’ʻ‘`]?m|сўм|сум|sum|uzs)(?!\p{L})/iu;
 const CONTACT_LINE = /^\s*(?:\p{Extended_Pictographic}|️|\s)*(?:zakaz|buyurtma|murojaat|aloqa|admin|tel(?:efon)?|manzil)\b/iu;
 const LINK_ONLY = /^(?:\s|@[\w\d_]+|https?:\/\/\S+|t\.me\/\S+|#[\p{L}\d_]+)+$/iu;
 
@@ -114,6 +118,23 @@ function parseCaption(caption) {
 
   while (descLines.length && descLines[descLines.length - 1] === "") descLines.pop();
 
+  // "Narxi" yozilmagan, lekin "145 000 so'm" ko'rinishidagi summa bor
+  if (newPrice === null) {
+    for (const line of lines) {
+      const m = line.match(CURRENCY_AMOUNT);
+      if (!m) continue;
+      const value = parseAmounts(m[1])[0];
+      if (value >= 1000) {
+        newPrice = value;
+        const cleaned = cleanDescLine(line);
+        const idx = descLines.indexOf(cleaned);
+        if (idx !== -1 && cleaned.replace(CURRENCY_AMOUNT, "").replace(/[\s:—–\-•]/g, "").length < 3) descLines.splice(idx, 1);
+        break;
+      }
+    }
+    while (descLines.length && descLines[descLines.length - 1] === "") descLines.pop();
+  }
+
   if (newPrice !== null && newPrice < 1000) newPrice = null; // "1 - 2 marta" kabi raqamlar narx emas
   if (oldPrice !== null && (oldPrice < 1000 || (newPrice !== null && oldPrice <= newPrice))) oldPrice = null;
 
@@ -138,8 +159,16 @@ function looksLikeProduct(caption) {
     .split(/\n/)
     .some((line) => {
       const m = line.match(PRICE_LINE);
-      return Boolean(m) && parseAmounts(m[1]).some((n) => n >= 1000);
+      if (m && parseAmounts(m[1]).some((n) => n >= 1000)) return true;
+      const c = line.match(CURRENCY_AMOUNT);
+      return Boolean(c) && parseAmounts(c[1]).some((n) => n >= 1000);
     });
 }
 
-module.exports = { parseCaption, parseAmounts, looksLikeProduct };
+/** Sotuv posti belgisi: "Zakaz: @..." / "Buyurtma: ..." qatori (narx yozilmagan bo'lsa ham) */
+const ORDER_LINE = /^\s*(?:\p{Extended_Pictographic}|\uFE0F|\s)*(?:zakaz|buyurtma|заказ)(?!\p{L})\s*[:\-–—]/imu;
+function hasOrderLine(caption) {
+  return ORDER_LINE.test(String(caption || ""));
+}
+
+module.exports = { parseCaption, parseAmounts, looksLikeProduct, hasOrderLine };

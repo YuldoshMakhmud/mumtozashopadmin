@@ -57,6 +57,16 @@ async function main() {
       try {
         const result = await handle(update);
         console.log(new Date().toLocaleTimeString(), JSON.stringify(result));
+        if (result.skipped === "not_product" || result.skipped === "not_admin") {
+          // Nega o'tkazib yuborilganini tushunish uchun postning qisqacha ko'rinishi
+          const m = update.message || update.edited_message || update.channel_post || update.edited_channel_post || {};
+          const text = String(m.caption ?? m.text ?? "");
+          const media = m.photo ? "rasm" : m.video ? "video" : m.document ? "fayl" : "yo'q";
+          console.log(
+            `   ↳ media: ${media}, albom: ${m.media_group_id ? "ha" : "yo'q"}, forward: ${m.forward_origin ? "ha" : "yo'q"}, ` +
+              `matn: ${text ? JSON.stringify(text) : "(bo'sh)"}`,
+          );
+        }
       } catch (err) {
         console.error("Postni qayta ishlashda xato:", err);
       }

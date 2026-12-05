@@ -239,3 +239,23 @@ test("guruh: tahrirlangan xabar (edited_message) ham ishlaydi", async () => {
   await handle({ update_id: 21, edited_message: { chat: GROUP, date: 1, message_id: 11, from: { id: 111 }, photo: photo("p"), caption: CAPTION.replace("95.000", "99.000") } });
   assert.equal(doc(db, "tg_1002444045235_m11").new_price, 99000);
 });
+
+const MIST = "Terini tinchlantirish, namlantirish va yoshligini saqlash uchun mist!\n\n🤍10% Centella Asiatica — terini tinchlantirishga yordam beradi.\n\nZakaz: @Mumtoza_Kbeauty";
+
+test("narxsiz, lekin rasm va Zakaz qatori bor post: narx ogohlantirishi bilan qabul qilinadi", async () => {
+  const { db, handle } = setup({ allowedChannel: "-1002444045235" });
+  const r = await handle(groupMsg({ message_id: 30, from: { id: 111 }, photo: photo("m"), caption: MIST }));
+  assert.equal(r.status, "pending");
+  const d = doc(db, "tg_1002444045235_m30");
+  assert.equal(d.new_price, null);
+  assert.equal(d.name, "Terini tinchlantirish, namlantirish va yoshligini saqlash uchun mist!");
+  assert.ok(d.warnings.includes("Narx topilmadi"));
+  assert.ok(!d.desc.includes("Zakaz"));
+});
+
+test("rasmsiz 'Zakaz:' matni mahsulot emas", async () => {
+  const { db, handle } = setup({ allowedChannel: "-1002444045235" });
+  const r = await handle(groupMsg({ message_id: 31, from: { id: 111 }, text: "Bugun yakshanba, dam olamiz\nZakaz: @Mumtoza_Kbeauty" }));
+  assert.equal(r.skipped, "not_product");
+  assert.equal(db.store.size, 0);
+});
